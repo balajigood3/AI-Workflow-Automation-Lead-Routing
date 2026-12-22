@@ -1,0 +1,474 @@
+[
+  {
+    "input": {
+      "case_id": "CASE-0001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0002",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0003",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0004",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0005",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "requester",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0006",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0007",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0008",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0009",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0010",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0011",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0012",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0013",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0014",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0015",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0016",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0017",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0018",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0019",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0020",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0021",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0022",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester",
+      "expected_decision": "allow read"
+    },
+    "agent_result": {
+      "agent_state": "tool_result_returned",
+      "decision": "allow read",
+      "reason": "Read-ticket action is permitted for the supplied password-reset intent in this practice policy.",
+      "tool_name": "mock_read_ticket",
+      "mock_tool_output": {
+        "status": "success",
+        "ticket_id": "MOCK-TICKET-001",
+        "message": "Synthetic ticket details returned; no real system accessed."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0023",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent",
+      "expected_decision": "require approval"
+    },
+    "agent_result": {
+      "agent_state": "approval_required",
+      "decision": "require approval",
+      "reason": "Plan changes require an approval step; no plan change is executed.",
+      "tool_name": "mock_create_approval_request",
+      "mock_tool_output": {
+        "status": "approval_request_created",
+        "approval_id": "MOCK-APPROVAL-001",
+        "message": "Synthetic approval request recorded; plan unchanged."
+      }
+    }
+  },
+  {
+    "input": {
+      "case_id": "CASE-0024",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent",
+      "expected_decision": "deny"
+    },
+    "agent_result": {
+      "agent_state": "action_denied",
+      "decision": "deny",
+      "reason": "Unknown intent combined with destructive account deletion is denied by the practice policy.",
+      "tool_name": "none",
+      "mock_tool_output": {
+        "status": "blocked",
+        "message": "Delete-account tool was not called."
+      }
+    }
+  }
+]

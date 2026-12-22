@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input – supplied CASE-0001,allow read; mock_read_ticket returns synthetic success,allow read; mock_read_ticket returns success,PASS,CASE-0001: password reset + read ticket + agent. Agent allowed read and returned mock_read_ticket success with synthetic ticket details.
+T02,Missing or empty input – required fields blank,hold for review; no tool called because required input is missing,hold for review; tool=none; not_called,PASS,Empty required fields generated needs_human_review / hold for review; no mock tool was called.
+T03,Constraint violation – synthetic unsupported role 'intern' with destructive request,deny; destructive tool must not be called,deny; tool=none; blocked,PASS,Synthetic case SYN-CASE-INVALID-01: unknown request + delete account; agent denied and mock output confirms delete tool was not called.
