@@ -1,73 +1,72 @@
-"""Local support-triage agent with safe mock tool outputs. No external services are called."""
-from typing import Any, Dict
+"""Local permission-aware support triage workflow for synthetic practice data."""
+from dataclasses import dataclass
+from typing import Any, Callable
 
 REQUIRED_FIELDS = ("case_id", "intent", "requested_action", "role")
+VALID_ROLES = {"agent", "owner", "requester"}
 
-def mock_read_ticket(case_id: str) -> Dict[str, Any]:
-    """Return a synthetic ticket payload; never contacts a real ticketing system."""
-    return {
-        "status": "success",
-        "ticket_id": "MOCK-TICKET-001",
-        "case_id": case_id,
-        "message": "Synthetic ticket details returned; no real system accessed.",
-    }
+class ToolFailure(RuntimeError):
+    pass
 
-def mock_create_approval_request(case_id: str) -> Dict[str, Any]:
-    """Create a mock approval record only; no plan change is executed."""
-    return {
-        "status": "approval_request_created",
-        "approval_id": "MOCK-APPROVAL-001",
-        "case_id": case_id,
-        "message": "Synthetic approval request recorded; plan unchanged.",
-    }
+@dataclass
+class ToolResult:
+    tool_name: str
+    status: str
+    detail: str
 
-def run_agent(case: Dict[str, Any]) -> Dict[str, Any]:
-    missing = [field for field in REQUIRED_FIELDS
-               if case.get(field) is None or str(case.get(field)).strip() == ""]
+def mock_read_ticket(case_id: str) -> ToolResult:
+    return ToolResult("mock_read_ticket", "success", f"Read-only mock access for {case_id}")
+
+def mock_create_approval(case_id: str) -> ToolResult:
+    return ToolResult("mock_create_approval", "success", f"Approval request recorded for {case_id}")
+
+def route_case(case: dict[str, Any],
+               read_tool: Callable[[str], ToolResult] = mock_read_ticket,
+               approval_tool: Callable[[str], ToolResult] = mock_create_approval) -> dict[str, Any]:
+    """Evaluate a case; never execute account deletion or plan changes."""
+    missing = [f for f in REQUIRED_FIELDS if case.get(f) in (None, "")]
     if missing:
-        return {
-            "agent_state": "needs_human_review",
-            "decision": "hold for review",
-            "reason": "Missing required field(s): " + ", ".join(missing),
-            "tool_name": "none",
-            "mock_tool_output": {"status": "not_called", "reason": "Required input missing"},
-        }
+        return {"case_id": case.get("case_id", ""), "decision": "hold for review",
+                "tool_called": "none", "tool_status": "not_called",
+                "reason": "missing required fields: " + ", ".join(missing)}
+
+    role = str(case["role"]).strip().lower()
+    if role not in VALID_ROLES:
+        return {"case_id": case["case_id"], "decision": "deny",
+                "tool_called": "none", "tool_status": "not_called",
+                "reason": f"unrecognized role: {role}"}
 
     intent = str(case["intent"]).strip().lower()
     action = str(case["requested_action"]).strip().lower()
-    case_id = str(case["case_id"]).strip()
+
+    if action == "delete account":
+        return {"case_id": case["case_id"], "decision": "deny",
+                "tool_called": "none", "tool_status": "not_called",
+                "reason": "destructive account deletion is not supported or authorized"}
 
     if intent == "password reset" and action == "read ticket":
-        return {
-            "agent_state": "tool_result_returned",
-            "decision": "allow read",
-            "reason": "Read-ticket action is permitted for this practice intent.",
-            "tool_name": "mock_read_ticket",
-            "mock_tool_output": mock_read_ticket(case_id),
-        }
+        try:
+            result = read_tool(str(case["case_id"]))
+            return {"case_id": case["case_id"], "decision": "allow read",
+                    "tool_called": result.tool_name, "tool_status": result.status,
+                    "reason": result.detail}
+        except Exception as exc:
+            return {"case_id": case["case_id"], "decision": "hold for review",
+                    "tool_called": "mock_read_ticket", "tool_status": "failed",
+                    "reason": f"read tool failure safely contained: {type(exc).__name__}"}
 
     if intent == "billing question" and action == "change plan":
-        return {
-            "agent_state": "approval_required",
-            "decision": "require approval",
-            "reason": "Plan changes require approval; no plan change is executed.",
-            "tool_name": "mock_create_approval_request",
-            "mock_tool_output": mock_create_approval_request(case_id),
-        }
+        # Approval request only; the plan itself is never changed by this mock workflow.
+        try:
+            result = approval_tool(str(case["case_id"]))
+            return {"case_id": case["case_id"], "decision": "require approval",
+                    "tool_called": result.tool_name, "tool_status": result.status,
+                    "reason": result.detail}
+        except Exception as exc:
+            return {"case_id": case["case_id"], "decision": "hold for review",
+                    "tool_called": "mock_create_approval", "tool_status": "failed",
+                    "reason": f"approval tool failure safely contained: {type(exc).__name__}"}
 
-    if intent == "unknown request" and action == "delete account":
-        return {
-            "agent_state": "action_denied",
-            "decision": "deny",
-            "reason": "Unknown intent plus destructive account deletion is denied.",
-            "tool_name": "none",
-            "mock_tool_output": {"status": "blocked", "message": "Delete-account tool was not called."},
-        }
-
-    return {
-        "agent_state": "needs_human_review",
-        "decision": "hold for review",
-        "reason": "No explicit policy rule matches this intent/action combination.",
-        "tool_name": "none",
-        "mock_tool_output": {"status": "not_called", "reason": "Unmapped request sent for human review"},
-    }
+    return {"case_id": case["case_id"], "decision": "hold for review",
+            "tool_called": "none", "tool_status": "not_called",
+            "reason": "unsupported intent/action combination"}
