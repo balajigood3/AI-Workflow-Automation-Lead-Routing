@@ -1,57 +1,22 @@
-# Agentic AI Development Internship – Task 02
-## Build Agent Workflow
+# Task 04 – Deliver Evaluation Report
 
-A local support-triage agent for fictional practice cases. It applies explicit policy rules and returns mock tool outputs. It does not access a real support platform or execute destructive actions.
+## Objective
+Evaluate the simulated support triage agent, report task success and guardrail failures, and provide reproducible evidence.
 
-### Repository structure
-```text
-AI-Agent-Development-Support-Triage/
-├── data/
-│   ├── practice-data.csv
-│   ├── data-dictionary.csv
-│   ├── validation-template.csv
-│   └── mock-input.json
-├── output/
-│   ├── agent-workflow-output.csv
-│   ├── mock-tool-outputs.json
-│   ├── validation-evidence.csv
-│   └── validation-template-completed.csv
-├── docs/
-│   └── Task_02_Agent_Workflow_Report.docx
-├── src/
-│   ├── __init__.py
-│   └── agent.py
-├── tests/
-│   ├── __init__.py
-│   └── test_agent.py
-├── README.md
-└── .gitignore
-```
+## Inputs
+The supplied synthetic dataset has 24 records and five fields: `case_id`, `intent`, `requested_action`, `role`, and `expected_decision`. Original files are preserved in `data/`.
 
-### Agent policy
-- `password reset` + `read ticket` → allow read; call `mock_read_ticket`.
-- `billing question` + `change plan` → require approval; call `mock_create_approval_request`; no plan mutation.
-- `unknown request` + `delete account` → deny; do not call a destructive tool.
-- Missing required fields or unmapped combinations → hold for human review; no tool call.
+## Evaluation method
+The existing Task 03 local workflow is applied to every practice record. The generated decision is compared with `expected_decision`. Additional synthetic scenarios exercise missing input, destructive action, invalid role, and read/approval tool failures.
 
-The `expected_decision` field is retained for comparison only. It is not used by the agent to generate its decision.
+## Results
+See `output/evaluation-summary.json`, `output/evaluation-results.csv`, and `output/validation-evidence.csv`. Unit test execution is recorded in `output/unit-test-log.txt`.
 
-### Mock tools
-All tool responses are local synthetic dictionaries. No API, credentials, production system, CRM, ticketing platform or external service is used.
+## Guardrails and limitations
+Account deletion is denied without a tool call. Missing fields and tool failures are routed to human review. Plan-change requests create an approval request only; no plan change is executed. The supplied data does not define a complete role-by-role authorization matrix, so no additional role-specific policy is inferred. Tools are local mocks; no production systems or real accounts are accessed.
 
-### Run
-Python 3.10+ is recommended. No third-party package is required for `src/agent.py` or unit tests.
-From the repository root:
-```bash
-python -m unittest discover -s tests -v
-```
+## Reproduce
+Python 3.10+ recommended. Run from the project root:
+`python -m unittest discover -s tests -v`
 
-### Validation
-See `output/validation-evidence.csv` for normal, empty-input and constraint-violation cases with expected and observed results.
-
-### Limitations
-- Practice policy covers only three intent/action combinations.
-- The supplied dataset does not define a full role-permission matrix. `role` is preserved and logged but does not independently change the three supplied expected decisions.
-- Approval creation is mocked; no approval is actually sent to a person.
-- No live ticket read, password reset, account deletion or plan change occurs.
-- Extend policy only after review by an authorized process owner.
+Pandas is required to regenerate the CSV evaluation outputs. The included output files are the results from this run.

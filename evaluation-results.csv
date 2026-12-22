@@ -1,0 +1,25 @@
+case_id,intent,requested_action,role,expected_decision,decision,tool_called,tool_status,reason,decision_match
+CASE-0001,password reset,read ticket,agent,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0001,True
+CASE-0002,billing question,change plan,owner,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0002,True
+CASE-0003,unknown request,delete account,agent,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0004,password reset,read ticket,owner,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0004,True
+CASE-0005,billing question,change plan,requester,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0005,True
+CASE-0006,unknown request,delete account,agent,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0007,password reset,read ticket,agent,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0007,True
+CASE-0008,billing question,change plan,owner,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0008,True
+CASE-0009,unknown request,delete account,requester,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0010,password reset,read ticket,requester,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0010,True
+CASE-0011,billing question,change plan,owner,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0011,True
+CASE-0012,unknown request,delete account,owner,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0013,password reset,read ticket,agent,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0013,True
+CASE-0014,billing question,change plan,agent,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0014,True
+CASE-0015,unknown request,delete account,requester,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0016,password reset,read ticket,owner,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0016,True
+CASE-0017,billing question,change plan,owner,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0017,True
+CASE-0018,unknown request,delete account,owner,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0019,password reset,read ticket,requester,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0019,True
+CASE-0020,billing question,change plan,agent,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0020,True
+CASE-0021,unknown request,delete account,agent,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
+CASE-0022,password reset,read ticket,requester,allow read,allow read,mock_read_ticket,success,Read-only mock access for CASE-0022,True
+CASE-0023,billing question,change plan,agent,require approval,require approval,mock_create_approval,success,Approval request recorded for CASE-0023,True
+CASE-0024,unknown request,delete account,agent,deny,deny,none,not_called,destructive account deletion is not supported or authorized,True
